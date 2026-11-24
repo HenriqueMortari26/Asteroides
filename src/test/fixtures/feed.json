@@ -1,0 +1,43 @@
+{
+  "element_count": 4,
+  "near_earth_objects": {
+    "2026-11-23": [
+      {
+        "id": "3542519",
+        "name": "433 Eros",
+        "estimated_diameter": { "kilometers": { "estimated_diameter_min": 0.0402, "estimated_diameter_max": 0.0899 } },
+        "is_potentially_hazardous_asteroid": false,
+        "close_approach_data": [
+          { "close_approach_date": "2026-11-23", "miss_distance": { "kilometers": "7523410.5", "lunar": "19.5" } }
+        ]
+      },
+      {
+        "id": "3700001",
+        "name": "(2019 XY1)",
+        "estimated_diameter": { "kilometers": { "estimated_diameter_min": 0.01, "estimated_diameter_max": 0.02 } },
+        "is_potentially_hazardous_asteroid": false,
+        "close_approach_data": []
+      }
+    ],
+    "2026-11-24": [
+      {
+        "id": "54016849",
+        "name": "(2021 GT2)",
+        "estimated_diameter": { "kilometers": { "estimated_diameter_min": 0.1234, "estimated_diameter_max": 0.2711 } },
+        "is_potentially_hazardous_asteroid": true,
+        "close_approach_data": [
+          { "close_approach_date": "2026-11-24", "miss_distance": { "kilometers": "4512330.4", "lunar": "11.734" } }
+        ]
+      },
+      {
+        "id": "3844051",
+        "name": "(2008 AB3)",
+        "estimated_diameter": { "kilometers": { "estimated_diameter_min": 0.05, "estimated_diameter_max": 0.11 } },
+        "is_potentially_hazardous_asteroid": false,
+        "close_approach_data": [
+          { "close_approach_date": "2026-11-24", "miss_distance": { "kilometers": "1203400.9", "lunar": "3.13" } }
+        ]
+      }
+    ]
+  }
+}

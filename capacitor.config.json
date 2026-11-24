@@ -1,0 +1,5 @@
+{
+  "appId": "dev.asteroides.app",
+  "appName": "Asteroides",
+  "webDir": "dist"
+}
