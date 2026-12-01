@@ -6,7 +6,8 @@ import SummaryChips from './components/SummaryChips.jsx'
 import DayGroup from './components/DayGroup.jsx'
 import StatusMessage from './components/StatusMessage.jsx'
 import { useAsteroids } from './hooks/useAsteroids.js'
-import { getDefaultRange, toISODate, validateRange } from './utils/dates'
+import { useToday } from './hooks/useToday.js'
+import { getDefaultRange, validateRange } from './utils/dates'
 import { filterAsteroids, groupByDay } from './utils/asteroids'
 
 /**
@@ -17,8 +18,8 @@ export default function App() {
   const [{ startDate, endDate }, setRange] = useState(() => getDefaultRange())
   const [query, setQuery] = useState('')
   const [onlyHazardous, setOnlyHazardous] = useState(false)
-  // "Hoje" calculado uma vez: impede escolher datas futuras no calendário.
-  const [maxDate] = useState(() => toISODate(new Date()))
+  // "Hoje" que vira sozinho à meia-noite: impede escolher datas futuras no calendário.
+  const maxDate = useToday()
 
   const rangeError = validateRange(startDate, endDate)
   const { asteroids, loading, error, retry } = useAsteroids(startDate, endDate, {

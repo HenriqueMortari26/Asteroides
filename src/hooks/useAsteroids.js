@@ -11,19 +11,20 @@ export function useAsteroids(startDate, endDate, { enabled }) {
 
   useEffect(() => {
     if (!enabled) return undefined;
-    let cancelled = false;
+    // Ao trocar o período (ou desmontar), a busca anterior é cancelada de verdade:
+    // a requisição de rede para e a resposta atrasada não sobrescreve a nova.
+    const controller = new AbortController();
+    const { signal } = controller;
     // oxlint-disable-next-line react/set-state-in-effect -- marca carregando ao iniciar uma busca nova
     setState((s) => ({ ...s, loading: true, error: null }));
-    fetchAsteroids(startDate, endDate)
+    fetchAsteroids(startDate, endDate, { signal })
       .then((asteroids) => {
-        if (!cancelled) setState({ asteroids, loading: false, error: null });
+        if (!signal.aborted) setState({ asteroids, loading: false, error: null });
       })
       .catch((err) => {
-        if (!cancelled) setState((s) => ({ ...s, loading: false, error: errorMessage(err) }));
+        if (!signal.aborted) setState((s) => ({ ...s, loading: false, error: errorMessage(err) }));
       });
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, [startDate, endDate, enabled, attempt]);
 
   // Período inválido: nunca "carregando", mesmo que a última busca não tenha terminado.

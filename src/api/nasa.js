@@ -18,11 +18,17 @@ export class ApiError extends Error {
 /**
  * Busca os asteroides do período (YYYY-MM-DD) e os devolve normalizados.
  * Lança ApiError em resposta não-ok (com status) ou falha de rede (status null).
+ * Com `signal` (de um AbortController) a requisição pode ser cancelada; nesse caso
+ * o AbortError original é relançado, para não ser confundido com falha de rede.
  */
 export async function fetchAsteroids(
   startDate,
   endDate,
-  { apiKey = import.meta.env.VITE_NASA_API_KEY || 'DEMO_KEY', fetchImpl = fetch } = {},
+  {
+    apiKey = import.meta.env.VITE_NASA_API_KEY || 'DEMO_KEY',
+    fetchImpl = fetch,
+    signal,
+  } = {},
 ) {
   const params = new URLSearchParams({
     start_date: startDate,
@@ -31,8 +37,9 @@ export async function fetchAsteroids(
   });
   let res;
   try {
-    res = await fetchImpl(`${FEED_URL}?${params}`);
-  } catch {
+    res = await fetchImpl(`${FEED_URL}?${params}`, { signal });
+  } catch (err) {
+    if (err?.name === 'AbortError') throw err;
     throw new ApiError('Falha de rede', null);
   }
   if (!res.ok) throw new ApiError(`HTTP ${res.status}`, res.status);

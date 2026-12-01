@@ -39,6 +39,23 @@ describe('fetchAsteroids', () => {
   });
 });
 
+describe('fetchAsteroids com cancelamento', () => {
+  it('repassa o signal para o fetch', async () => {
+    const fetchImpl = vi.fn().mockResolvedValue(okResponse);
+    const controller = new AbortController();
+    await fetchAsteroids('2026-11-18', '2026-11-24', { apiKey: 'K', fetchImpl, signal: controller.signal });
+    expect(fetchImpl.mock.calls[0][1]).toMatchObject({ signal: controller.signal });
+  });
+
+  it('cancelamento não vira "falha de rede"', async () => {
+    const abortError = new DOMException('Aborted', 'AbortError');
+    const fetchImpl = vi.fn().mockRejectedValue(abortError);
+    await expect(
+      fetchAsteroids('2026-11-18', '2026-11-24', { apiKey: 'K', fetchImpl }),
+    ).rejects.toBe(abortError);
+  });
+});
+
 describe('errorMessage', () => {
   it('usa o texto genérico para erros que não são ApiError', () => {
     expect(errorMessage(new Error('x'))).toMatch(/^Não foi possível carregar/);

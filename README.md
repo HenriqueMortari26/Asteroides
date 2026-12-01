@@ -58,7 +58,8 @@ src/
   utils/asteroids.js       normalizar a resposta, filtrar, agrupar por dia, ordenar
   utils/dates.js           datas locais, período padrão, validação (máx. 7 dias)
   utils/format.js          números e textos em pt-BR (km, diâmetro, singular/plural)
-  hooks/useAsteroids.js    busca os dados e controla carregando/erro
+  hooks/useAsteroids.js    busca os dados, controla carregando/erro e cancela buscas antigas
+  hooks/useToday.js        data de hoje que vira sozinha à meia-noite
   components/              Header, Filters, SummaryChips, DayGroup, AsteroidCard, StatusMessage
   theme.js                 tema escuro "espacial"
   App.jsx                  guarda o estado e monta a tela
@@ -81,6 +82,8 @@ Fluxo: `App` guarda o estado, `useAsteroids` busca e normaliza, funções puras 
 - **Textos corretos:** singular e plural ("1 asteroide" / "2 asteroides", "1 perigoso" / "2 perigosos").
 - **Estados:** carregando (skeletons), erro com botão "Tentar novamente", mensagem específica para limite de chamadas (HTTP 429) e mensagem para lista vazia.
 - **Celular:** respeita a área segura (entalhe e barra de gestos).
+- **Buscas antigas canceladas:** ao trocar o período no meio de uma busca, a requisição anterior é cancelada (`AbortController`). A resposta atrasada não sobrescreve a nova e não gasta o limite da API.
+- **"Hoje" sempre atual:** a data máxima do calendário vira sozinha à meia-noite e também ao voltar para o app, porque o navegador e o Android pausam timers em segundo plano.
 
 ## Gerar o APK
 
