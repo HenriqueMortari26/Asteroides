@@ -1,18 +1,6 @@
 # Asteroides próximos da Terra
 
-Aplicativo em **React** que lista os asteroides que passaram perto da Terra nos últimos 7 dias, usando a API **Asteroids – NeoWs** da NASA. Desafio técnico da Olos Tecnologia (Front-End).
-
-> Print ou GIF da tela: _(opcional, o autor adiciona aqui)_
-
-## Requisitos atendidos
-
-- [x] Lista dos asteroides dos últimos 7 dias (hoje + 6 dias anteriores), agrupada por dia
-- [x] Filtro por data (data inicial e data final)
-- [x] Busca pelo nome do asteroide
-- [x] Cada item mostra: nome, diâmetro mínimo e máximo em km, distância da Terra e aviso de "potencialmente perigoso"
-- [x] React + framework de estilo (**MUI**)
-- [x] Tecnologias extras justificadas (seção abaixo)
-- [x] Extras: comparação com a distância da Lua, filtro clicável de perigosos, layout responsivo, tema escuro, estados de carregando/erro/vazio, APK Android
+Aplicativo em **React** que lista os asteroides que passaram perto da Terra nos últimos 7 dias, usando a API **Asteroids – NeoWs** da NASA.
 
 ## Como rodar
 
@@ -42,8 +30,8 @@ O `.env` está no `.gitignore`, então a chave pessoal não vai para o repositó
 | Tecnologia | Por quê |
 |---|---|
 | **Vite** | Cuida do build e do servidor de desenvolvimento. Substitui a configuração manual de Webpack (que seria muito mais trabalho para o mesmo resultado). |
-| **React** (JavaScript) | Exigido pelo desafio. JavaScript e não TypeScript para manter o código simples; o projeto é pequeno e o modelo de dados é um objeto só. |
-| **MUI (Material UI)** | O desafio pedia React + um framework de estilo. O MUI já traz cards, campos, chips, alertas, skeletons e grid responsivo, então o esforço vai para a lógica e para o tema, não para CSS do zero. |
+| **React** (JavaScript) | JavaScript e não TypeScript para manter o código simples; o projeto é pequeno e o modelo de dados é um objeto só. |
+| **MUI (Material UI)** | O MUI já traz cards, campos, chips, alertas, skeletons e grid responsivo, então o esforço vai para a lógica e para o tema, não para CSS do zero. |
 | **Sem Redux** | O estado é pequeno: período, texto da busca e filtro de perigosos. `useState` no `App` e um hook próprio (`useAsteroids`) resolvem. Redux só adicionaria arquivos e conceitos sem ganho. |
 | **`fetch` nativo** | Uma única chamada GET. Axios seria uma dependência a mais sem necessidade. |
 | **Vitest + Testing Library** | Vitest é o executor de testes natural do Vite (mesma configuração). Testing Library testa os componentes como o usuário os enxerga. |
@@ -71,7 +59,7 @@ Fluxo: `App` guarda o estado, `useAsteroids` busca e normaliza, funções puras 
 
 ## Decisões de produto
 
-- **Período padrão:** hoje e os 6 dias anteriores. Datas futuras são bloqueadas, porque o desafio fala de asteroides que **passaram**.
+- **Período padrão:** hoje e os 6 dias anteriores. Datas futuras são bloqueadas, porque o app mostra asteroides que já **passaram**.
 - **Limite de 7 dias:** a API aceita no máximo 7 dias por chamada. Períodos maiores mostram uma mensagem explicando o limite e não fazem a chamada.
 - **Busca no navegador:** a API não tem busca por nome, então o texto filtra os dados já carregados (sem diferenciar maiúsculas de minúsculas).
 - **Ordem:** dias do mais recente para o mais antigo; dentro do dia, do asteroide mais próximo da Terra para o mais distante.
